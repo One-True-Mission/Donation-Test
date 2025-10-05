@@ -1,0 +1,121 @@
+/* ---------- styles.css ---------- */
+:root{
+  --bg: #0b1220;
+  --panel: #0f172a;
+  --card: #111827;
+  --ink: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #22c55e;
+  --accent-ink: #052e17;
+  --focus: #60a5fa;
+  --radius: 14px;
+  --shadow: 0 12px 30px rgba(0,0,0,.4);
+  --maxw: 960px;
+}
+
+*{ box-sizing:border-box }
+html,body{ height:100% }
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -20%, #1f2937 0%, transparent 70%),
+    radial-gradient(1000px 600px at 90% 10%, #0b3b2b 0%, transparent 60%),
+    var(--bg);
+  font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:24px }
+.site-head, .site-foot{ background: transparent; position: relative; z-index: 2; }
+.site-head .wrap, .site-foot .wrap{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+
+.brand{ display:inline-flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--ink); font-weight:700; letter-spacing:.2px }
+.brand-mark{ font-size:1.25rem }
+.brand-text{ font-size:1.05rem }
+
+.main{ display:block }
+.hero{ padding:36px 0 8px }
+.title{ font-size: clamp(2rem, 2.4rem + 1vw, 3.4rem); margin: 8px 0 6px; letter-spacing:.2px }
+.subtitle{ margin:0 0 18px; color:var(--muted) }
+
+.donate-card{
+  background: color-mix(in oklab, var(--card) 92%, black 8%);
+  border: 1px solid rgba(255,255,255,.05);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  max-width: 640px;
+}
+
+.row{ margin: 14px 0 }
+.lbl{ display:block; font-weight:600; margin-bottom:6px }
+.help{ color: var(--muted); display:block; margin-top:6px }
+
+.amounts{ display:flex; flex-wrap:wrap; gap:10px }
+.chip{
+  appearance:none; border:1px solid rgba(255,255,255,.12);
+  background: #0b1220; color:var(--ink);
+  padding: 10px 14px; border-radius: 999px; cursor: pointer;
+  font-weight: 700; letter-spacing:.3px;
+  transition: transform .04s ease, border-color .15s ease, background .15s ease;
+}
+.chip[aria-pressed="true"], .chip.active{ background: #1f2937; border-color: rgba(255,255,255,.25) }
+.chip:active{ transform: scale(.98) }
+.chip:focus-visible{ outline: 2px solid var(--focus); outline-offset:2px }
+
+.input-wrap{
+  display:flex; align-items:center; gap:6px;
+  border:1px solid rgba(255,255,255,.12);
+  background:#0b1220; border-radius: 12px; padding: 8px 12px; max-width: 340px;
+}
+.prefix{ opacity:.7 }
+input#customAmount{
+  width:100%; border:0; background:transparent; color:var(--ink);
+  font-size:1rem; outline: none;
+}
+input#customAmount::placeholder{ color: rgba(229,231,235,.45) }
+
+.seg{
+  display:inline-grid; grid-auto-flow: column; gap:0;
+  border:1px solid rgba(255,255,255,.12); border-radius: 999px; overflow:hidden;
+}
+.seg input{ position:absolute; inset:auto; width:1px; height:1px; overflow:hidden; clip:rect(1px,1px,1px,1px) }
+.seg label{
+  padding: 8px 14px; cursor:pointer; user-select:none; background:#0b1220; border-right:1px solid rgba(255,255,255,.12)
+}
+.seg label:last-of-type{ border-right:0 }
+.seg input:checked + label{ background:#1f2937; font-weight:700 }
+
+.cta{
+  display:inline-flex; align-items:center; gap:10px;
+  background: var(--accent); color: var(--accent-ink); border:0;
+  padding: 12px 18px; border-radius: 12px; font-weight:800; letter-spacing:.3px;
+  cursor:pointer; box-shadow: 0 6px 18px rgba(34,197,94,.3);
+}
+.cta .lock{ filter: drop-shadow(0 2px 4px rgba(0,0,0,.3)) }
+
+.fineprint{ color:var(--muted); font-size:.9rem; margin: 10px 0 0 }
+
+.impact{ list-style:none; padding:0; margin: 18px 0 0; display:grid; gap:8px }
+.impact li{ background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); padding:10px 12px; border-radius: 10px }
+
+.about{ padding: 8px 0 48px }
+.about h2{ margin-top: 8px }
+details{ background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); padding: 10px 12px; border-radius: 10px }
+details summary{ cursor:pointer; user-select:none }
+
+.site-foot{ border-top: 1px solid rgba(255,255,255,.08); }
+.site-foot p{ color: var(--muted); font-size:.95rem }
+
+.center{ display:grid; place-content:center; min-height:100dvh }
+
+/* Toast */
+.toast{
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+  background: rgba(17,24,39,.98); color: var(--ink);
+  border:1px solid rgba(255,255,255,.12); border-radius: 999px;
+  padding: 10px 14px; box-shadow: var(--shadow); z-index: 1000;
+}
+.toast[hidden]{ display:none }

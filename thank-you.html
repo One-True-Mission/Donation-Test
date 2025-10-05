@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Thank You!</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="thankyou">
+  <main class="main center" role="main">
+    <div class="wrap">
+      <h1>Thank you!</h1>
+      <p>Your support keeps our wrestlers on the mats and moving forward.</p>
+      <a class="btn" href="./">Back to home</a>
+    </div>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{
+      const y = document.getElementById('year');
+      if(y) y.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
